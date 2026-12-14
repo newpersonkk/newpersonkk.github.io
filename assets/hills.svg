@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 394">
+<defs>
+<filter id="grain"><feTurbulence baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/></filter>
+<g id="tree"><path fill="#503f31" d="M-2 0v-50h4V0z"/><path fill="#42594a" d="M0-120Q-32-20-1-15Q31-21 0-120"/></g>
+<g id="flower" stroke="#fff5cf" stroke-width="3" stroke-linecap="round"><path d="M0 0v10M-5 5H5M-4 1l8 8M4 1l-8 8"/><circle cy="5" r="2" stroke="none" fill="#de8c37"/></g>
+<clipPath id="edge"><path d="M11 301Q-8 249 53 203C75 185 67 118 146 109S232 12 350 23S465 90 523 112S568 199 588 252Q615 366 414 372T11 301"/></clipPath>
+</defs>
+<g clip-path="url(#edge)">
+<path fill="#f7e6cd" d="M0 0h600v394H0z"/>
+<circle cx="365" cy="116" r="61" fill="#ea8851"/>
+<path fill="#fff6df" d="M116 141q30-16 60-13q28-31 75-2l70 13zM395 101q43-8 54-20q32-7 63 19z"/>
+<path fill="#bfc1a0" d="M0 179Q120 169 178 193Q254 136 339 176Q440 201 600 126V394H0"/>
+<path fill="#829786" d="M0 225Q146 158 294 215Q494 134 600 181V394H0"/>
+<path fill="#f2bf68" d="M0 269Q320 235 600 188V394H0"/>
+<use href="#tree" transform="translate(435 241) scale(1.12)"/><use href="#tree" transform="translate(468 228) scale(.73)"/>
+<use href="#tree" transform="translate(273 256) scale(.69)"/>
+<path fill="#fef0d5" d="M300 254v-47l34-33 35 33v47"/>
+<path fill="#d59c68" d="M369 207h50v47h-50"/>
+<path fill="#94442c" d="M378 187v-23h10v23M290 209l44-44 72 5 24 40h-64l-32-34-32 33z"/>
+<path fill="#bf5831" d="M334 165l72 5 24 40h-64z"/>
+<path fill="#543d32" d="M324 254v-29h16v29M329 199h9v10h-9M380 222h10v13h-10M400 222h10v13h-10"/>
+<path fill="#9aa35c" d="M0 274Q170 210 600 268V394H0"/>
+<path fill="#627744" d="M0 333Q340 230 600 246V394H0"/>
+<path fill="#f8d396" d="M327 249C222 270 395 272 252 297S158 359 179 389H315C207 337 282 319 325 302S246 268 338 249"/>
+<path fill="#344f40" d="M0 222Q114 238 217 380H0M302 394Q400 289 600 275V394"/>
+<use href="#tree" transform="translate(151 302) scale(1.22)"/><use href="#tree" transform="translate(111 287) scale(.84)"/>
+<path fill="none" stroke="#573f31" stroke-width="2.7" d="M214 92q11-3 18 7q3-11 15-14M254 76q8-2 12 5q4-8 12-9M271 103q6-2 10 4q2-6 9-8"/>
+<use href="#flower" x="82" y="295"/><use href="#flower" x="107" y="322"/><use href="#flower" x="139" y="312"/><use href="#flower" x="165" y="339"/><use href="#flower" x="431" y="343"/><use href="#flower" x="481" y="325"/><use href="#flower" x="514" y="337"/><use href="#flower" x="543" y="303"/>
+<path filter="url(#grain)" opacity=".31" d="M0 0h600v394H0z"/>
+</g></svg>

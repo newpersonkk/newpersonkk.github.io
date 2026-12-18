@@ -49,3 +49,24 @@ h2{font-size:23px}h3{font-size:19px}
 aside{padding:22px}aside section+section{margin-top:24px}
 .inner,article{margin:36px auto}article{font-size:17px}
 }
+
+/* Blog columns */
+#columns{margin-bottom:36px}
+.column-grid,.column-links{list-style:none;padding:0;margin:16px 0 0}
+.column-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.column-grid li{display:flex}
+.column-card{display:flex;flex-direction:column;gap:6px;width:100%;padding:16px;border:1px solid var(--line);border-radius:14px;background:#f5efe2}
+.column-card:hover{border-color:var(--rust);text-decoration:none}
+.column-card:focus-visible,.column-links a:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.column-card h3{font-size:20px}
+.column-arrow{color:var(--rust);margin-top:auto}
+.column-links{display:flex;flex-wrap:wrap;gap:8px}
+.column-links a{display:block;padding:4px 12px;border:1px solid var(--line);border-radius:20px;color:var(--rust)}
+.journal-column{padding:18px 0;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+.journal-column:target{border-top:2px solid var(--rust)}
+.inner .journal-column h2{margin:0}
+.journal-column .meta{margin:4px 0 8px}
+.journal-column .row{border-bottom:0;padding:12px 0;gap:12px}
+.column-empty{color:var(--soft);margin:4px 0;font-size:14px}
+@media(max-width:760px){.column-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:350px){.column-grid{grid-template-columns:1fr}}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用 Codex 编辑 Simulink 电气模型 · 烨的生活手记</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .satk-guide a:not(.more){color:var(--rust);text-decoration:underline;text-underline-offset:.18em}
+    .satk-guide pre{padding:14px 18px;background:#f5efe2;border:1px solid var(--line);border-radius:10px;overflow:auto;font-size:.88em;line-height:1.65}
+    .satk-guide li+li{margin-top:.35em}
+    .satk-guide h2{scroll-margin-top:16px}
+  </style>
+</head>
+<body id="top">
+<header>
+  <a class="brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15h22v5a11 10 0 0 1-22 0zM26 16q12-2 5 6l-6 2M3 32h25M11 11c-5-4 5-5 1-9M18 11c-4-4 5-5 2-8"/></svg>烨的生活手记</a>
+  <nav aria-label="主导航"><a href="../index.html">首页</a><a href="../blog.html">博客</a><a href="../about.html">关于</a></nav>
+</header>
+<main><article class="satk-guide">
+  <a class="more" href="../blog.html#electrical">返回电气</a>
+  <h1>用 Codex 编辑 Simulink 电气模型</h1>
+  <p class="meta">电气 · MATLAB / Simulink · <time datetime="2026-12-18">2026 年 12 月 18 日</time></p>
+  <p>让 AI 帮忙搭模型，最好先用一个知道答案的例子试试。这篇记下 Windows 上用 Simulink Agentic Toolkit（SATK）把 Codex 接到 MATLAB R2023b 的过程，以及拿到一个电气模型后，怎么从读懂它走到改动和复现。</p>
+  <ul class="column-links" aria-label="本文目录">
+    <li><a href="#setup">安装与连接</a></li>
+    <li><a href="#smoke-test">小模型验证</a></li>
+    <li><a href="#workflow">电气模型工作流</a></li>
+    <li><a href="#troubleshooting">排查顺序</a></li>
+  </ul>
+
+  <section aria-labelledby="setup">
+    <h2 id="setup">安装并连接本机 MATLAB</h2>
+    <p>SATK 给 Codex 提供读模型、加模块、连线、改参数等工具，通过 MATLAB MCP Server 调用本机 MATLAB。按 <a href="https://github.com/matlab/simulink-agentic-toolkit#requirements">MathWorks 的版本要求</a>，需要 MATLAB R2023a 或以上及 Simulink；电气模型还需要它所用的产品和许可，例如 Simscape Electrical。</p>
+    <ol>
+      <li>从 <a href="https://github.com/matlab/agentic-toolkit-installer#download-the-installer">MathWorks 官方安装器页面</a>下载 Windows x64 安装器，在文件所在目录打开 PowerShell。</li>
+      <li>运行下方命令，按提示选择 OpenAI Codex 和 Simulink Agentic Toolkit，安装器会配置所需的 MATLAB MCP Server。</li>
+      <li>重启本地 Codex，在 MATLAB 命令窗口运行 <code>satk_doctor</code>。如果想让 Codex 接到已打开的 MATLAB 窗口，再在该窗口执行 <code>shareMATLABSession()</code>。</li>
+    </ol>
+    <pre><code>.\agentic-toolkit-installer.exe install</code></pre>
+    <p>安装器找不到 MATLAB 时，先在 MATLAB 里运行 <code>matlabroot</code>，再用 <code>install --matlab-root "实际安装根目录"</code> 指定路径，末尾不加 <code>bin</code>。连接后先确认版本、工作目录和已加载模型。新开对话不等于清空 MATLAB 工作区。见 <a href="https://github.com/matlab/matlab-mcp-server#arguments">MCP 会话模式说明</a>。</p>
+  </section>
+
+  <section aria-labelledby="smoke-test">
+    <h2 id="smoke-test">用 12 V 和 6 Ω 的小电路验证</h2>
+    <p>在独立的示例目录里，让 Codex 用 R2023b 的 Specialized Power Systems 搭一个串联回路：12 V 直流电源、电流测量模块和 6 Ω 电阻，再加上 <code>powergui</code>。保存并重新打开模型，请它用 <code>model_overview</code> 读出结构，再跑仿真、报告测量方向和稳态电流。</p>
+    <p>R2023b 的示例记录里，重新打开后读到了 5 个顶层模块，稳态电流为 <strong>2 A</strong>，和 12 V ÷ 6 Ω 一致。如果看到 −2 A，先核对测量方向和电源极性。这只能证明这个小例子能读、能跑，不代表复杂电气模型也已经验证。R2026a 起旧的 Specialized Power Systems 库已经移除，不能照搬此例的块名。见 <a href="https://www.mathworks.com/help/simscape-electrical/ug/upgrade-sps-models-to-use-simscape-blocks.html">MathWorks 迁移说明</a>。</p>
+  </section>
+
+  <section aria-labelledby="workflow">
+    <h2 id="workflow">拿到电气模型后：先跑原工况，再改一处</h2>
+    <ol>
+      <li><strong>保留原件。</strong> 例如把完整工程放在 <code>original/</code>，把可编辑副本放在 <code>work/</code>，把仿真输出放在 <code>results/</code>。保留引用模型、初始化脚本、参数和数据字典的相对路径。</li>
+      <li><strong>先读后跑。</strong> 先请 Codex 列出文件、版本和依赖，不加载模型、不执行脚本。确认来源、回调和初始化入口后，只在副本里加载。以光伏并网模型为例，先找出逆变器、滤波器、并网点和控制回路，再按原设置记录有功、无功与并网电流的基线。未公开的模型，先确认可以交给 AI 处理。</li>
+      <li><strong>一次只改一个条件。</strong> 例如先确认有功参考值的单位、符号和来源。如果它是允许调整的恒定正值，再降至原值的 90%。用相同求解器、步长、工况和测量点重跑，用相同坐标轴对照稳态值、峰值和告警。</li>
+    </ol>
+    <p>验收时看三件事：原件是否没动、前后仿真口径是否一致、重新打开修改版能否复现。仿真能跑不等于控制效果达标，后者仍要对照设计目标判断。</p>
+  </section>
+
+  <section aria-labelledby="troubleshooting">
+    <h2 id="troubleshooting">遇到问题先查哪里？</h2>
+    <ul>
+      <li><strong>Codex 找不到工具：</strong>先用安装器的 <code>status</code> 看配置；必要时用 <code>configure</code> 重新选 Codex，再重启。</li>
+      <li><strong>MATLAB 能启动，但读不了模型：</strong>核对是否连到了目标会话，再用上面的小模型测试读模和仿真。仅仅能启动 MATLAB 不算验证成功。</li>
+      <li><strong>旧版打不开模型或缺变量：</strong>先核对模型保存版本，再查依赖和初始化脚本。必要时从原版本 <a href="https://www.mathworks.com/help/simulink/ug/save-models.html">导出兼容副本</a>，并核对模块和基准结果。工具装好了并不会让新版模型自动兼容旧版。</li>
+    </ul>
+  </section>
+</article></main>
+<footer><span>© 2026 烨的生活手记 · Made with curiosity</span><a href="#top">回到顶部 ↑</a></footer>
+</body>
+</html>

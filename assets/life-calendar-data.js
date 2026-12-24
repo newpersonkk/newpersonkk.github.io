@@ -41,6 +41,11 @@ window.lifeCalendarRecords = {
         "fat": 72
       }
     ],
-    "exercise": []
+    "exercise": [
+      {
+        "activity": "日常步行",
+        "details": "当天步数约6500步；无额外羽毛球或健身训练。"
+      }
+    ]
   }
 };

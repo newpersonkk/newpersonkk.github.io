@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生活日历 · 烨</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.life-shell{max-width:900px;margin:46px auto;min-height:60vh}
+.life-shell h1{font-size:clamp(32px,5vw,46px);margin:8px 0}
+.life-shell p{margin:8px 0 16px}
+.calendar-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+.calendar-panel,.day-panel{border:1px solid var(--line);background:#fffdf8;border-radius:18px;padding:18px;min-width:0}
+.month-bar{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:14px}
+.month-bar h2{font:600 20px Georgia,"Songti SC",serif;text-align:center;white-space:nowrap}
+.life-shell button{font:inherit;cursor:pointer;color:inherit;border:1px solid var(--line);background:#fcf9f1;border-radius:10px}
+.life-shell button:hover{border-color:var(--rust)}
+.life-shell button:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.month-bar button{min-height:42px;padding:4px 12px}
+.week-labels,.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.week-labels{font-size:13px;color:var(--soft);margin-bottom:5px}
+.calendar-grid .day{min-height:53px;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:16px;font-variant-numeric:tabular-nums}
+.calendar-grid .day[aria-pressed="true"]{background:#a0492a;color:white;border-color:#a0492a}
+.calendar-grid .day[aria-current="date"]:not([aria-pressed="true"]){border:2px solid var(--rust)}
+.calendar-grid .dots{height:9px;display:flex;align-items:center;gap:3px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;vertical-align:middle}
+.food-dot{background:#db9252}.exercise-dot{background:#79945c}
+.day[aria-pressed="true"] .dot{outline:1px solid #fff}
+.calendar-legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:13px;font-size:13px;color:var(--soft)}
+#today-button{margin-left:auto;padding:4px 9px}
+.day-panel h2{font-size:22px;margin:0}
+.day-panel h3{font-size:18px;margin:20px 0 7px}
+.day-panel p{overflow-wrap:anywhere}
+.day-panel ul{margin:6px 0 0;padding-left:19px}
+.record-group{padding:10px 0;border-top:1px solid var(--line)}
+.record-group p{font-size:14px;margin:2px 0;color:var(--soft)}
+.empty{color:var(--soft);font-size:14px}
+#nutrition-summary{padding:10px 12px;background:#f5efe2;border-radius:10px;font-size:14px;margin-top:8px}
+#nutrition-summary[hidden]{display:none}
+@media(max-width:760px){.life-shell{margin:30px auto}.calendar-layout{grid-template-columns:1fr;gap:13px}.calendar-panel,.day-panel{padding:12px}.calendar-grid .day{min-height:46px}.month-bar h2{font-size:19px}}
+@media(max-width:350px){.calendar-panel{padding:8px}.calendar-grid,.week-labels{gap:2px}.calendar-grid .day{min-height:44px;font-size:14px}.month-bar button{padding:4px 8px}}
+</style>
+</head>
+<body id="top">
+<header>
+  <a class="brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15h22v5a11 10 0 0 1-22 0zM26 16q12-2 5 6l-6 2M3 32h25M11 11c-5-4 5-5 1-9M18 11c-4-4 5-5 2-8"/></svg>烨</a>
+  <nav aria-label="主导航"><a href="../index.html">首页</a><a href="../blog.html">博客</a><a href="../about.html">关于</a></nav>
+</header>
+<main class="life-shell">
+<a class="more" href="../blog.html#life">← 返回生活</a>
+<small>DAILY JOURNAL</small>
+<h1>生活日历</h1>
+<p class="meta">记下每天吃过的饭，做过的运动。点击日期查看具体记录。</p>
+<div class="calendar-layout">
+<section class="calendar-panel" aria-labelledby="month-title">
+<div class="month-bar"><button type="button" id="previous-month" aria-label="上个月">‹</button><h2 id="month-title" aria-live="polite"></h2><button type="button" id="next-month" aria-label="下个月">›</button></div>
+<div class="week-labels" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+<div class="calendar-grid" id="calendar-grid" aria-label="选择日期"></div>
+<div class="calendar-legend"><span><i class="dot food-dot"></i> 饮食</span><span><i class="dot exercise-dot"></i> 运动</span><button type="button" id="today-button">回到今天</button></div>
+</section>
+<section class="day-panel" aria-labelledby="day-title">
+<h2 id="day-title" aria-live="polite"></h2>
+<p class="meta" id="day-status"></p>
+<h3>饮食记录</h3><div id="food-list"></div>
+<div id="nutrition-summary" hidden></div>
+<h3>锻炼记录</h3><div id="exercise-list"></div>
+</section>
+</div>
+<noscript><p>请启用 JavaScript 以使用日历。</p></noscript>
+<p class="meta">仅展示已记录的内容，空白日期并不代表没有进食或运动。营养数值如有标注均为估算。</p>
+</main>
+<footer><span>© 2026 烨 · Made with curiosity</span><a href="#top">回到顶部 ↑</a></footer>
+<script src="../assets/life-calendar-data.js"></script>
+<script src="../assets/life-calendar.js"></script>
+</body>
+</html>

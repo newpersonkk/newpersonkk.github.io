@@ -2,4 +2,45 @@
 // meals: [{meal:"早餐",items:["食物与份量"],calories: number,protein: number,carbs: number,fat: number}]
 // exercise: [{activity:"运动名称",details:"训练内容",minutes: number}]
 // Nutrition and minutes are optional. Do not replace missing values with zero.
-window.lifeCalendarRecords = {};
+window.lifeCalendarRecords = {
+  "2026-12-24": {
+    "meals": [
+      {
+        "meal": "早餐",
+        "items": [
+          "鸡蛋 2个",
+          "牛奶 1杯（按约250毫升估算）"
+        ],
+        "calories": 290,
+        "protein": 21,
+        "carbs": 13,
+        "fat": 18
+      },
+      {
+        "meal": "午餐",
+        "items": [
+          "番茄猪扒饭 1份",
+          "冻柠茶 1杯（糖量、杯型未知，按普通份量估算）"
+        ],
+        "calories": 850,
+        "protein": 30,
+        "carbs": 115,
+        "fat": 28
+      },
+      {
+        "meal": "晚餐",
+        "items": [
+          "无糖可乐麦炫酷 1杯（含冰淇淋，估算约80千卡）",
+          "双层脆鸡堡 1个（约600千卡，未查到官方营养表）",
+          "板烧鸡腿堡 1个（官网约392千卡）",
+          "麦麦脆汁鸡琵琶腿 1个（官网约326千卡）"
+        ],
+        "calories": 1400,
+        "protein": 71,
+        "carbs": 111,
+        "fat": 72
+      }
+    ],
+    "exercise": []
+  }
+};

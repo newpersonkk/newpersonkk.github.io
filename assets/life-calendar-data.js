@@ -47,5 +47,22 @@ window.lifeCalendarRecords = {
         "details": "当天步数约6500步；无额外羽毛球或健身训练。"
       }
     ]
+  },
+  "2026-12-25": {
+    "meals": [
+      {
+        "meal": "早餐",
+        "items": [
+          "鸡蛋 2个",
+          "燕麦 40克（按干燕麦估算）",
+          "牛奶 200毫升（按普通全脂牛奶估算）"
+        ],
+        "calories": 420,
+        "protein": 24,
+        "carbs": 37,
+        "fat": 19
+      }
+    ],
+    "exercise": []
   }
 };

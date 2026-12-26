@@ -135,6 +135,12 @@ window.lifeCalendarRecords = {
         "fat": 16
       }
     ],
-    "exercise": []
+    "exercise": [
+      {
+        "activity": "羽毛球",
+        "details": "运动总时长 1小时42分14秒；活跃时长 1小时12分57秒；挥拍378次；手表估算消耗815千卡（非精确测量）。",
+        "minutes": 102
+      }
+    ]
   }
 };

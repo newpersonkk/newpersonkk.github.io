@@ -96,5 +96,21 @@ window.lifeCalendarRecords = {
         "details": "当天步数 10,500 步。"
       }
     ]
+  },
+  "2026-12-26": {
+    "meals": [
+      {
+        "meal": "早餐",
+        "items": [
+          "鸡蛋 2个",
+          "牛奶 1杯（按约200毫升普通全脂牛奶估算）"
+        ],
+        "calories": 270,
+        "protein": 20,
+        "carbs": 10,
+        "fat": 16
+      }
+    ],
+    "exercise": []
   }
 };

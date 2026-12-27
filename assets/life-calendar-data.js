@@ -183,6 +183,11 @@ window.lifeCalendarRecords = {
         "fat": 34
       }
     ],
-    "exercise": []
+    "exercise": [
+      {
+        "activity": "日常步行",
+        "details": "当天步数 3500 步；其他运动未报告。"
+      }
+    ]
   }
 };

@@ -142,5 +142,22 @@ window.lifeCalendarRecords = {
         "minutes": 102
       }
     ]
+  },
+  "2026-12-27": {
+    "meals": [
+      {
+        "meal": "早餐",
+        "items": [
+          "鸡蛋 2个",
+          "牛奶 1杯（按约200毫升普通全脂牛奶估算）",
+          "燕麦 40克（按干燕麦估算）"
+        ],
+        "calories": 420,
+        "protein": 24,
+        "carbs": 37,
+        "fat": 19
+      }
+    ],
+    "exercise": []
   }
 };

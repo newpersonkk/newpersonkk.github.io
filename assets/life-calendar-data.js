@@ -156,6 +156,18 @@ window.lifeCalendarRecords = {
         "protein": 24,
         "carbs": 37,
         "fat": 19
+      },
+      {
+        "meal": "午餐",
+        "items": [
+          "紫米饭 3/4碗（熟饭，按约120–150克估算）",
+          "轻食约300克，包含鸡肉、鸡蛋、蔬菜等",
+          "食材比例及调味酱未确认；估算约400–600千卡"
+        ],
+        "calories": 480,
+        "protein": 35,
+        "carbs": 48,
+        "fat": 16
       }
     ],
     "exercise": []

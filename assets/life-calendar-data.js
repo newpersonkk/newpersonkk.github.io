@@ -217,6 +217,19 @@ window.lifeCalendarRecords = {
         "protein": 42,
         "carbs": 72,
         "fat": 34
+      },
+      {
+        "meal": "晚餐",
+        "items": [
+          "土豆红烧肉 1份（份量、肥瘦比例及用油量未确认）",
+          "油麦菜 1份",
+          "紫米饭 1碗（按约180–220克熟饭估算）",
+          "整餐按常规食堂份量粗估约600–950千卡"
+        ],
+        "calories": 780,
+        "protein": 29,
+        "carbs": 85,
+        "fat": 36
       }
     ],
     "exercise": []

@@ -232,6 +232,11 @@ window.lifeCalendarRecords = {
         "fat": 36
       }
     ],
-    "exercise": []
+    "exercise": [
+      {
+        "activity": "日常步行与羽毛球",
+        "details": "当天约6000步，打了羽毛球；手表记录总体消耗约588千卡（统计口径未确认、估算值，不另加步行热量）。"
+      }
+    ]
   }
 };

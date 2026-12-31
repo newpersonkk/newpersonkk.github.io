@@ -285,7 +285,12 @@ window.lifeCalendarRecords = {
     "exercise": [
       {
         "activity": "日常步行",
-        "details": "4866 步（用户补报，额外运动未报告）"
+        "details": "4866 步（用户补报，含运动步数的范围未确认）"
+      },
+      {
+        "activity": "羽毛球",
+        "details": "打羽毛球 2 小时（总时长，强度与有效运动时长未确认）",
+        "minutes": 120
       }
     ]
   },
@@ -335,7 +340,12 @@ window.lifeCalendarRecords = {
     "exercise": [
       {
         "activity": "日常步行",
-        "details": "6473 步（用户补报，额外运动未报告）"
+        "details": "6473 步（用户补报，含运动步数的范围未确认）"
+      },
+      {
+        "activity": "羽毛球",
+        "details": "打羽毛球 1 小时（总时长，强度与有效运动时长未确认）",
+        "minutes": 60
       }
     ]
   },

@@ -282,7 +282,12 @@ window.lifeCalendarRecords = {
         "fat": 39
       }
     ],
-    "exercise": []
+    "exercise": [
+      {
+        "activity": "日常步行",
+        "details": "4866 步（用户补报，额外运动未报告）"
+      }
+    ]
   },
   "2026-12-30": {
     "meals": [
@@ -327,7 +332,12 @@ window.lifeCalendarRecords = {
         "fat": 46
       }
     ],
-    "exercise": []
+    "exercise": [
+      {
+        "activity": "日常步行",
+        "details": "6473 步（用户补报，额外运动未报告）"
+      }
+    ]
   },
   "2026-12-31": {
     "meals": [
@@ -370,6 +380,11 @@ window.lifeCalendarRecords = {
         "fat": 27
       }
     ],
-    "exercise": []
+    "exercise": [
+      {
+        "activity": "日常步行",
+        "details": "6998 步（用户补报，额外运动未报告）"
+      }
+    ]
   }
 };
